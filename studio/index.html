@@ -4,479 +4,513 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Next Keeper · A Clothing Shelter in Venice Beach</title>
-<meta name="description" content="Every piece here is waiting for its next keeper. One-of-one garments on the Venice Beach rail, shipped with a numbered adoption certificate.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2240 20 320 190%22%3E%3Cpath d=%22M200 104V90c0-10 16-16 16-34 0-18-13-28-26-28-14 0-22 10-22 22M200 110c-24 14-90 46-136 66-14 6-14 18 2 18h268c16 0 16-12 2-18-46-20-112-52-136-66%22 fill=%22none%22 stroke=%22%23E2BF7E%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Next Keeper · Venice Beach</title>
+<meta name="description" content="Every piece here is waiting for its next keeper. One-of-one garments in Venice Beach, shipped across the US with a numbered adoption slip.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%230C0D0E%22/%3E%3Ctext x=%2232%22 y=%2242%22 text-anchor=%22middle%22 fill=%22%23F2EDE4%22 font-family=%22Georgia,serif%22 font-style=%22italic%22 font-size=%2230%22%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Geist+Mono:wght@400&display=swap">
 <style>
 :root{
-  --void:#090B0C;
-  --night:#0F1314;
-  --obsidian:#151A1C;
-  --cream:#F1E9DC;
-  --bone:#D8CFC1;
-  --ash:#8B8479;
-  --gold:#E2BF7E;
-  --plum:#4A3B48;
-  --paper:#EFE8DA;
-  --ink:#131617;
-  --line:rgba(241,233,220,.10);
-  --line-hi:rgba(241,233,220,.24);
+  --bg:#0C0D0E;
+  --surface:#131516;
+  --stage:#16181A;
+  --stage-hover:#1A1D20;
+  --fg:#F2EDE4;
+  --fg-soft:#CFC8BC;
+  --muted:#878178;
+  --paper:#EAE4D8;
+  --paper-ink:#141516;
+  --line:rgba(242,237,228,.11);
+  --line-strong:rgba(242,237,228,.24);
   --serif:"Instrument Serif",Georgia,serif;
   --mark:"Cormorant Garamond",Georgia,serif;
-  --ui:Inter,-apple-system,BlinkMacSystemFont,sans-serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,sans-serif;
   --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --pad:clamp(18px,3.6vw,52px);
+  --pad:clamp(20px,3.6vw,56px);
   color-scheme:dark;
   box-sizing:border-box;
 }
 *,*::before,*::after{box-sizing:inherit}
-html{background:var(--void);scroll-behavior:smooth}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:68px}
 body{
-  margin:0;background:var(--void);color:var(--cream);
-  font:400 14.5px/1.55 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:clip;
+  margin:0;background:var(--bg);color:var(--fg);
+  font:400 14px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
 }
 img{display:block;max-width:100%}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ========== FLOATING TRANSPARENT FILMMAKES HUD (NO GENERIC E-COMMERCE BAR) ========== */
-.hud{
-  position:fixed;top:0;left:0;right:0;z-index:45;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:18px var(--pad);
-  background:linear-gradient(180deg,rgba(9,11,12,.88) 0%,rgba(9,11,12,.42) 65%,transparent 100%);
-  pointer-events:none;
+/* ========== SINGLE-LINE EDITORIAL HEADER (NEVER WRAPS AT ANY WIDTH) ========== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  height:62px;padding:0 var(--pad);
+  background:rgba(12,13,14,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
-.hud > *{pointer-events:auto}
-.hud-brand{display:inline-flex;align-items:center;gap:12px}
-.hud-monogram{
-  width:32px;height:32px;border-radius:50%;border:1px solid rgba(226,191,126,.55);
-  display:grid;place-items:center;font:italic 600 14px/1 var(--mark);color:var(--gold);
-  letter-spacing:.03em;background:rgba(9,11,12,.6);
+.brand-wordmark{
+  font:italic 500 25px/1 var(--mark);
+  letter-spacing:-.005em;color:var(--fg);
+  white-space:nowrap;flex:none;
 }
-.hud-brand-text{display:flex;flex-direction:column}
-.hud-brand-text strong{font:italic 500 24px/.92 var(--mark);font-weight:500;letter-spacing:.01em}
-.hud-brand-text small{font:400 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ash);margin-top:3px}
+.site-nav{
+  display:none;align-items:center;gap:clamp(20px,2.6vw,36px);
+  font:400 13px/1 var(--sans);color:var(--fg-soft);
+  white-space:nowrap;
+}
+@media (min-width:680px){.site-nav{display:flex}}
+.site-nav a{
+  white-space:nowrap;opacity:.72;transition:opacity .18s;padding:6px 0;
+}
+.site-nav a:hover{opacity:1;color:var(--fg)}
 
-.hud-center{
-  display:none;align-items:center;gap:28px;
-  font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bone);
+.header-tools{
+  display:flex;align-items:center;gap:clamp(14px,2vw,24px);
+  font:400 13px/1 var(--sans);color:var(--fg-soft);
+  white-space:nowrap;flex:none;
 }
-@media (min-width:900px){.hud-center{display:flex}}
-.hud-center a{opacity:.68;transition:opacity .2s}
-.hud-center a:hover{opacity:1;color:var(--gold)}
-
-.hud-actions{
-  display:flex;align-items:center;gap:20px;
-  font:400 11px var(--mono);letter-spacing:.11em;text-transform:uppercase;
+.tool-btn{
+  white-space:nowrap;opacity:.78;transition:opacity .18s;padding:6px 0;
 }
-.hud-link{color:var(--bone);opacity:.82;transition:opacity .2s,color .2s;display:inline-flex;align-items:center;gap:7px}
-.hud-link:hover{opacity:1;color:var(--cream)}
-.gold-dot{
-  min-width:18px;height:18px;padding:0 5px;border-radius:9px;
-  background:var(--gold);color:var(--void);font:500 10px/18px var(--mono);text-align:center;
+.tool-btn:hover{opacity:1;color:var(--fg)}
+.tool-bag{
+  white-space:nowrap;color:var(--fg);font-weight:500;padding:6px 0;
 }
 
-/* Search Overlay Bar */
-.search-float{
-  position:fixed;top:70px;right:var(--pad);z-index:46;
-  width:min(420px,calc(100vw - var(--pad)*2));
-  background:rgba(21,26,28,.94);backdrop-filter:blur(18px);
-  border:1px solid var(--line-hi);padding:12px 16px;
-  display:none;align-items:center;gap:12px;
-  box-shadow:0 28px 70px rgba(0,0,0,.75);
+/* Clean Full-Width Search Bar */
+.search-bar{
+  display:none;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:14px var(--pad);
 }
-.search-float.on{display:flex}
-.search-float input{
-  flex:1;border:0;background:transparent;color:var(--cream);
-  font:400 14px var(--ui);outline:none;
+.search-bar.on{display:block}
+.search-bar-in{
+  max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:16px;
 }
-.search-float input::placeholder{color:var(--ash)}
+.search-bar input{
+  flex:1;border:0;background:transparent;color:var(--fg);
+  font:400 15px var(--sans);outline:none;
+}
+.search-bar input::placeholder{color:var(--muted)}
+.search-bar button{font:400 12px var(--sans);color:var(--muted);white-space:nowrap}
+.search-bar button:hover{color:var(--fg)}
 
-/* ========== ACT I: VELVET GALLERY DIPTYCH STAGE (ZERO HANGER GRAPHICS, PURE EDITORIAL PRESENCE) ========== */
-.atelier-hero{
-  position:relative;min-height:100svh;
-  padding:96px var(--pad) 44px;
-  display:flex;flex-direction:column;justify-content:center;
-  overflow:hidden;
-  background:
-    radial-gradient(48% 54% at 72% 48%, var(--active-glow, rgba(107,42,51,.36)), transparent 74%),
-    radial-gradient(40% 45% at 18% 75%, rgba(74,59,72,.20), transparent 72%),
-    linear-gradient(180deg,#080A0B 0%,#0E1214 52%,#090B0C 100%);
-  transition:background .7s ease;
+/* ========== HERO: QUIET EDITORIAL SPREAD (NO GLOW BLOBS, NO PILL BOXES) ========== */
+.hero{
+  max-width:1440px;margin:0 auto;
+  padding:clamp(36px,5.5vw,76px) var(--pad) clamp(44px,6vw,84px);
   border-bottom:1px solid var(--line);
 }
-
-.atelier-grid{
-  max-width:1380px;width:100%;margin:0 auto;
-  display:grid;grid-template-columns:1fr;gap:36px;align-items:center;
-}
-@media (min-width:960px){
-  .atelier-grid{grid-template-columns:1.05fr .95fr;gap:56px}
-}
-
-.atelier-manifesto{display:flex;flex-direction:column;gap:22px;position:relative;z-index:3}
-.atelier-eyebrow{
-  display:inline-flex;align-items:center;gap:12px;
-  font:400 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
-}
-.atelier-eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
-
-.atelier-manifesto h1{
-  margin:0;
-  font:400 clamp(44px,6.2vw,86px)/.92 var(--serif);
-  letter-spacing:-.022em;color:var(--cream);max-width:11.5ch;text-wrap:balance;
-}
-.atelier-manifesto .sub-line{
-  margin:0;
-  font:italic 400 clamp(19px,2.2vw,26px)/1.3 var(--serif);
-  color:var(--gold);max-width:34ch;
-}
-.atelier-manifesto .lead-note{
-  margin:0;font-size:14.5px;line-height:1.68;color:var(--bone);opacity:.86;max-width:46ch;
-}
-
-.atelier-actions{
-  display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-top:6px;
-}
-
-.atelier-index-strip{
-  display:flex;flex-wrap:wrap;gap:10px;padding-top:18px;border-top:1px solid var(--line);
-}
-.spot-pill{
-  padding:6px 12px;border:1px solid var(--line);background:rgba(21,26,28,.55);
-  font:400 10.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ash);
-  transition:border-color .2s,color .2s,background .2s;
-}
-.spot-pill:hover{color:var(--cream);border-color:var(--line-hi)}
-.spot-pill[aria-selected="true"]{
-  border-color:var(--gold);color:var(--cream);background:rgba(226,191,126,.11);
-}
-
-/* Right: Frameless Lit Sculpture Stage (Clean Flat-Lay Piece, Zero Rods/Hooks) */
-.sculpture-stage{
-  position:relative;display:flex;flex-direction:column;align-items:center;
-}
-.sculpture-frame{
-  position:relative;width:100%;max-width:500px;aspect-ratio:4/4.5;
-  display:grid;place-items:center;padding:32px;cursor:pointer;
-}
-.sculpture-halo{
-  position:absolute;inset:8%;border-radius:50%;
-  background:radial-gradient(circle,rgba(241,233,220,.08) 0%,transparent 70%);
-  pointer-events:none;
-}
-.sculpture-frame img{
-  position:relative;z-index:2;
-  max-width:86%;max-height:410px;object-fit:contain;
-  filter:drop-shadow(0 34px 44px rgba(0,0,0,.82));
-  transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .3s ease;
-}
-.sculpture-frame:hover img{transform:scale(1.035) translateY(-5px)}
-.sculpture-floor{
-  width:52%;height:16px;border-radius:50%;margin-top:-6px;
-  background:radial-gradient(closest-side,rgba(0,0,0,.78),transparent);
-}
-
-.sculpture-caption{
-  width:100%;max-width:500px;margin-top:14px;
-  padding:18px 22px;background:rgba(21,26,28,.72);backdrop-filter:blur(16px);
-  border:1px solid var(--line-hi);
-  display:grid;gap:10px;
-}
-.sc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.sc-alias{font:italic 400 32px/1 var(--serif);color:var(--cream)}
-.sc-price{font:400 17px var(--mono);color:var(--gold)}
-.sc-meta{font:400 10.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ash)}
-.sc-hook{margin:0;font:400 16px/1.4 var(--serif);color:var(--bone)}
-.sc-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding-top:10px;border-top:1px solid var(--line);
-}
-.sc-btns{display:flex;gap:10px}
-.btn-gold{
-  height:40px;padding:0 18px;background:var(--cream);color:var(--void);
-  font:500 11px var(--mono);letter-spacing:.11em;text-transform:uppercase;
-  transition:background .18s;display:inline-flex;align-items:center;
-}
-.btn-gold:hover{background:var(--gold)}
-.btn-outline{
-  height:40px;padding:0 15px;border:1px solid var(--line-hi);color:var(--cream);
-  font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;
-  display:inline-flex;align-items:center;
-}
-.btn-outline:hover{border-color:var(--cream)}
-
-/* ========== ACT II: EDITORIAL EXHIBITION ARCHIVE (ASYMMETRIC GALLERY + LEDGER) ========== */
-.archive-sec{
-  max-width:1440px;margin:0 auto;padding:clamp(48px,7vw,92px) var(--pad);
-}
-.archive-header{
-  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;
-  padding-bottom:24px;border-bottom:1px solid var(--line-hi);margin-bottom:36px;
-}
-.archive-header h2{
-  margin:6px 0 0;font:400 clamp(36px,4.6vw,58px)/.96 var(--serif);
-}
-.archive-kicker{font:400 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-
-.filter-ribbon{
-  display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;
-}
-.f-tab{
-  padding:6px 0;font:400 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;
-  color:var(--ash);border-bottom:1px solid transparent;transition:color .18s,border-color .18s;
-}
-.f-tab:hover{color:var(--cream)}
-.f-tab[aria-pressed="true"]{color:var(--gold);border-bottom-color:var(--gold)}
-
-.archive-tools{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-  margin-bottom:36px;font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ash);
-}
-.tool-group{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.minimal-sel{
-  background:transparent;border:0;border-bottom:1px solid var(--line-hi);
-  color:var(--cream);padding:5px 4px;font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.07em;
-}
-.minimal-sel option{background:var(--night);color:var(--cream)}
-
-/* Asymmetric Editorial Lookbook Rhythm (Not a boring 4x4 grid!) */
-.editorial-flow{
-  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
-  gap:clamp(24px,3.4vw,46px) clamp(14px,2.2vw,30px);
-}
-
-.res-entry{
-  grid-column:span 6;
-  display:flex;flex-direction:column;gap:14px;position:relative;
+.hero-grid{
+  display:grid;grid-template-columns:1fr;gap:40px;align-items:center;
 }
 @media (min-width:900px){
-  /* Editorial rhythm: Feature wide (7) + Tall offset (5), followed by Triptych (4-4-4) */
-  .res-entry:nth-child(5n+1){grid-column:span 7}
-  .res-entry:nth-child(5n+2){grid-column:span 5;margin-top:54px}
-  .res-entry:nth-child(5n+3),
-  .res-entry:nth-child(5n+4),
-  .res-entry:nth-child(5n+5){grid-column:span 4}
-}
-@media (max-width:620px){
-  .res-entry{grid-column:span 12}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:clamp(36px,5vw,76px)}
 }
 
-.res-stage{
-  position:relative;width:100%;aspect-ratio:4/4.6;overflow:hidden;
-  display:grid;place-items:center;padding:clamp(24px,3.6vw,44px);
-  background:
-    radial-gradient(64% 60% at 50% 46%, color-mix(in srgb, var(--tone, #A4532F) 44%, #1A2022) 0%, #0D1012 84%);
-  border:1px solid var(--line);
-  transition:border-color .25s ease;
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+.hero-loc{
+  margin:0 0 22px;font:400 11px/1.4 var(--mono);
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
 }
-.res-entry:nth-child(5n+1) .res-stage{aspect-ratio:16/13}
-.res-entry:hover .res-stage{border-color:var(--line-hi)}
+.hero-copy h1{
+  margin:0;
+  font:400 clamp(42px,5.6vw,78px)/.95 var(--serif);
+  letter-spacing:-.02em;color:var(--fg);
+  max-width:12ch;text-wrap:balance;
+}
+.hero-sub{
+  margin:22px 0 0;
+  font:italic 400 clamp(19px,2vw,24px)/1.35 var(--serif);
+  color:var(--fg-soft);max-width:34ch;
+}
+.hero-note{
+  margin:18px 0 0;font:300 14.5px/1.7 var(--sans);
+  color:var(--muted);max-width:44ch;
+}
 
-.res-stage::after{
-  content:"";position:absolute;left:26%;right:26%;bottom:18px;height:14px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(0,0,0,.62),transparent);pointer-events:none;
+.hero-cta-row{
+  display:flex;align-items:center;gap:24px;margin-top:32px;
 }
-.res-stage img{
-  position:relative;z-index:1;max-width:86%;max-height:88%;object-fit:contain;
-  filter:drop-shadow(0 24px 30px rgba(0,0,0,.68));
-  transition:transform .55s cubic-bezier(.16,1,.3,1);
+.btn-primary{
+  height:42px;padding:0 22px;background:var(--fg);color:var(--bg);
+  font:500 12.5px/42px var(--sans);letter-spacing:.02em;
+  white-space:nowrap;transition:opacity .18s;display:inline-block;
 }
-.res-entry:hover .res-stage img{transform:scale(1.045) translateY(-4px)}
+.btn-primary:hover{opacity:.86}
+.link-quiet{
+  font:400 13px var(--sans);color:var(--fg-soft);
+  border-bottom:1px solid var(--line-strong);padding-bottom:3px;
+  white-space:nowrap;transition:border-color .18s,color .18s;
+}
+.link-quiet:hover{color:var(--fg);border-color:var(--fg)}
+
+/* Minimal Editorial Index Under Copy */
+.spot-index{
+  margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+  width:100%;max-width:440px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;
+}
+.spot-tab{
+  padding:4px 0;font:italic 400 17px/1.2 var(--serif);
+  color:var(--muted);border-bottom:1px solid transparent;
+  transition:color .18s,border-color .18s;white-space:nowrap;
+}
+.spot-tab:hover{color:var(--fg-soft)}
+.spot-tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+
+/* Right: Calm Gallery Plate */
+.hero-plate{display:flex;flex-direction:column;gap:16px}
+.plate-canvas{
+  position:relative;width:100%;aspect-ratio:4/4.5;
+  background:var(--stage);
+  display:grid;place-items:center;padding:clamp(28px,4.5vw,56px);
+  cursor:pointer;transition:background .25s ease;
+}
+.plate-canvas:hover{background:var(--stage-hover)}
+.plate-canvas img{
+  max-width:84%;max-height:84%;object-fit:contain;
+  filter:drop-shadow(0 22px 28px rgba(0,0,0,.48));
+  transition:transform .5s cubic-bezier(.16,1,.3,1);
+}
+.plate-canvas:hover img{transform:scale(1.025)}
+.plate-no{
+  position:absolute;top:16px;left:18px;
+  font:400 11px var(--mono);color:var(--muted);letter-spacing:.04em;
+}
+.plate-day{
+  position:absolute;top:16px;right:18px;
+  font:400 11px var(--mono);color:var(--muted);letter-spacing:.04em;
+}
+
+.plate-meta{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+}
+.plate-alias{
+  font:italic 400 28px/1.05 var(--serif);color:var(--fg);
+}
+.plate-title{
+  font:400 13px var(--sans);color:var(--muted);margin-left:10px;
+}
+.plate-price{
+  font:400 14px var(--mono);color:var(--fg);white-space:nowrap;
+}
+.plate-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-top:12px;border-top:1px solid var(--line);
+  font-size:13px;
+}
+.plate-hook{
+  margin:0;font:italic 400 16px/1.35 var(--serif);color:var(--fg-soft);
+}
+.plate-actions{
+  display:flex;align-items:center;gap:16px;flex:none;white-space:nowrap;
+}
+
+/* ========== ARCHIVE: CLEAN EDITORIAL CATALOG ========== */
+.archive{
+  max-width:1440px;margin:0 auto;
+  padding:clamp(44px,6vw,84px) var(--pad);
+}
+.archive-bar{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:20px;
+  padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px;
+}
+.archive-title-group{
+  display:flex;align-items:baseline;gap:16px;
+}
+.archive-bar h2{
+  margin:0;font:400 clamp(30px,3.6vw,44px)/1 var(--serif);
+  letter-spacing:-.015em;
+}
+.archive-count{
+  font:400 12px var(--mono);color:var(--muted);white-space:nowrap;
+}
+
+.filter-nav{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;
+}
+.f-btn{
+  padding:4px 0;font:400 13px var(--sans);color:var(--muted);
+  border-bottom:1px solid transparent;transition:color .16s,border-color .16s;
+  white-space:nowrap;
+}
+.f-btn:hover{color:var(--fg-soft)}
+.f-btn[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+
+.sub-filters{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  margin-bottom:36px;font-size:12.5px;color:var(--muted);
+}
+.sub-left,.sub-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.clean-select{
+  background:transparent;border:0;color:var(--fg-soft);
+  padding:4px 0;font:400 12.5px var(--sans);cursor:pointer;
+}
+.clean-select option{background:var(--surface);color:var(--fg)}
+
+/* Crisp 3-Column Editorial Grid (2-col tablet, 1-col mobile) */
+.residents-grid{
+  display:grid;grid-template-columns:1fr;
+  gap:44px 24px;
+}
+@media (min-width:600px){
+  .residents-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:980px){
+  .residents-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 28px}
+}
+
+.res-card{display:flex;flex-direction:column;gap:14px;position:relative}
+.res-media{
+  position:relative;width:100%;aspect-ratio:4/4.7;
+  background:var(--stage);
+  display:grid;place-items:center;padding:clamp(24px,3.2vw,42px);
+  transition:background .22s ease;
+}
+.res-card:hover .res-media{background:var(--stage-hover)}
+.res-media img{
+  max-width:84%;max-height:84%;object-fit:contain;
+  filter:drop-shadow(0 18px 24px rgba(0,0,0,.44));
+  transition:transform .45s cubic-bezier(.16,1,.3,1);
+}
+.res-card:hover .res-media img{transform:scale(1.03)}
 .res-hit{position:absolute;inset:0;z-index:2}
 
-/* Editorial Corner Stamps */
-.stamp-no{
+.res-top-meta{
   position:absolute;top:14px;left:16px;z-index:3;pointer-events:none;
-  font:400 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bone);opacity:.85;
+  font:400 10.5px var(--mono);color:var(--muted);letter-spacing:.03em;
 }
-.stamp-day{
+.res-wait{
   position:absolute;bottom:14px;left:16px;z-index:3;pointer-events:none;
-  font:400 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ash);
+  font:400 10.5px var(--mono);color:var(--muted);
 }
-.stamp-day.is-longest{
-  color:var(--void);background:#E8CA52;padding:2px 7px;font-weight:500;
-}
-.save-pin{
-  position:absolute;top:12px;right:12px;z-index:4;
-  width:34px;height:34px;border-radius:50%;
-  display:grid;place-items:center;color:var(--bone);
-  background:rgba(9,11,12,.55);border:1px solid var(--line);
-  transition:color .18s,border-color .18s;
-}
-.save-pin:hover{border-color:var(--cream);color:var(--cream)}
-.save-pin svg{width:15px;height:15px}
-.save-pin[aria-pressed="true"] path{fill:#D95C4A;stroke:#D95C4A}
+.res-wait.longest{color:var(--fg)}
 
-/* Editorial Caption Underneath (Clean Museum Plaque, No Clunky Card Chrome) */
-.res-plaque{
-  display:grid;gap:6px;padding:0 2px;
+.save-btn{
+  position:absolute;top:10px;right:10px;z-index:4;
+  width:34px;height:34px;display:grid;place-items:center;
+  color:var(--muted);transition:color .16s;
 }
-.plaque-row{
+.save-btn:hover{color:var(--fg)}
+.save-btn svg{width:15px;height:15px}
+.save-btn[aria-pressed="true"]{color:var(--fg)}
+.save-btn[aria-pressed="true"] path{fill:currentColor}
+
+.res-info{display:flex;flex-direction:column;gap:4px}
+.res-head{
   display:flex;align-items:baseline;justify-content:space-between;gap:12px;
 }
-.plaque-alias{
-  margin:0;font:italic 400 clamp(26px,2.8vw,34px)/1 var(--serif);color:var(--cream);
+.res-name{
+  margin:0;font:italic 400 25px/1.05 var(--serif);color:var(--fg);
 }
-.plaque-price{
-  font:400 15px var(--mono);color:var(--cream);
+.res-price{
+  font:400 13.5px var(--mono);color:var(--fg);white-space:nowrap;
 }
-.plaque-garment{
-  margin:0;font:400 12.5px var(--ui);color:var(--ash);
+.res-garment{
+  margin:0;font:400 13px/1.4 var(--sans);color:var(--muted);
 }
-.plaque-quote{
-  margin:2px 0 6px;font:400 16px/1.4 var(--serif);color:var(--bone);max-width:48ch;
+.res-hook{
+  margin:4px 0 0;font:400 14.5px/1.45 var(--serif);color:var(--fg-soft);
 }
-.plaque-foot{
+.res-actions{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding-top:8px;border-top:1px solid var(--line);
-  font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  margin-top:8px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;
 }
-.adopt-inline{
-  color:var(--gold);padding:4px 0;border-bottom:1px solid rgba(226,191,126,.45);
-  transition:color .18s,border-color .18s;
+.act-adopt{
+  color:var(--fg);font-weight:500;transition:opacity .16s;
 }
-.adopt-inline:hover{color:var(--cream);border-color:var(--cream)}
-.adopt-inline.in-bag{color:#8FD1A8;border-color:#8FD1A8}
-.file-inline{color:var(--ash)}
-.file-inline:hover{color:var(--cream)}
+.act-adopt:hover{opacity:.75}
+.act-adopt.in-bag{color:var(--fg-soft)}
+.act-dossier{color:var(--muted);transition:color .16s}
+.act-dossier:hover{color:var(--fg)}
 
-/* ========== ACT III: TACTILE ADOPTION CERTIFICATE DESK ========== */
-.cert-desk{
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:radial-gradient(60% 70% at 75% 50%, rgba(74,59,72,.22), transparent 72%), var(--night);
+/* ========== PROVENANCE & ARCHIVAL SLIP (FLAT, ARCHITECTURAL, ZERO WAX SEALS OR TILT) ========== */
+.provenance{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:var(--surface);
 }
-.cert-desk-in{
-  max-width:1380px;margin:0 auto;padding:clamp(54px,8vw,104px) var(--pad);
+.provenance-in{
+  max-width:1440px;margin:0 auto;
+  padding:clamp(52px,7vw,96px) var(--pad);
   display:grid;grid-template-columns:1fr;gap:48px;align-items:center;
 }
-@media (min-width:960px){
-  .cert-desk-in{grid-template-columns:1fr 1fr;gap:64px}
+@media (min-width:920px){
+  .provenance-in{grid-template-columns:1fr 1fr;gap:72px}
 }
-.desk-copy h2{
-  margin:10px 0 16px;font:400 clamp(36px,4.4vw,56px)/.96 var(--serif);
+.prov-label{
+  margin:0 0 14px;font:400 11px var(--mono);
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
 }
-.desk-copy p{margin:0 0 24px;color:var(--bone);line-height:1.68;max-width:48ch}
-.desk-inputs{
-  display:grid;grid-template-columns:1fr;gap:14px;max-width:460px;
+.prov-copy h2{
+  margin:0 0 18px;font:400 clamp(32px,4vw,48px)/1.02 var(--serif);
+  letter-spacing:-.015em;
 }
-.desk-inputs label{
-  display:block;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ash);margin-bottom:6px;
+.prov-copy p{
+  margin:0 0 28px;font:300 14.5px/1.7 var(--sans);
+  color:var(--fg-soft);max-width:46ch;
 }
-.desk-inputs input,.desk-inputs select{
-  width:100%;height:42px;padding:0 12px;background:rgba(9,11,12,.7);
-  border:1px solid var(--line-hi);color:var(--cream);font:400 14px var(--ui);
+.prov-fields{
+  display:grid;grid-template-columns:1fr;gap:18px;max-width:420px;
+}
+@media (min-width:520px){
+  .prov-fields{grid-template-columns:1fr 1fr}
+}
+.prov-field label{
+  display:block;font:400 11px var(--mono);color:var(--muted);margin-bottom:6px;
+}
+.prov-field input,.prov-field select{
+  width:100%;height:38px;padding:0;background:transparent;
+  border:0;border-bottom:1px solid var(--line-strong);
+  color:var(--fg);font:400 13.5px var(--sans);border-radius:0;outline:none;
+}
+.prov-field input:focus,.prov-field select:focus{border-bottom-color:var(--fg)}
+.prov-field select option{background:var(--surface);color:var(--fg)}
+
+/* Flat Archival Index Slip — Clean Typography, Zero Ornamentation */
+.archival-slip{
+  width:min(440px,100%);margin:0 auto;
+  background:var(--paper);color:var(--paper-ink);
+  padding:clamp(28px,4vw,40px);
+  display:flex;flex-direction:column;gap:24px;
+}
+.slip-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font:400 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#5E5A53;
+}
+.slip-body{
+  padding:20px 0;border-top:1px solid rgba(20,21,22,.14);border-bottom:1px solid rgba(20,21,22,.14);
+  display:flex;flex-direction:column;gap:6px;
+}
+.slip-alias{
+  font:italic 400 34px/1.05 var(--serif);color:var(--paper-ink);
+}
+.slip-garment{
+  font:400 12.5px var(--sans);color:#4D4A44;
+}
+.slip-keeper-block{
+  margin-top:18px;padding-top:14px;border-top:1px solid rgba(20,21,22,.1);
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+}
+.slip-keeper-label{
+  font:400 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#6A655D;
+}
+.slip-keeper-name{
+  font:400 20px/1.1 var(--serif);color:var(--paper-ink);
+}
+.slip-foot{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font:italic 400 14px var(--mark);color:#4D4A44;
+}
+.slip-foot span:last-child{
+  font:400 10px var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#6A655D;
 }
 
-.paper-card{
-  width:min(440px,100%);margin:0 auto;background:var(--paper);color:var(--ink);
-  padding:20px;box-shadow:0 36px 90px rgba(0,0,0,.78);
-  transform:rotate(-.6deg);
-}
-.paper-frame{border:1px solid #BEB5A4;padding:26px 24px;text-align:center;display:grid;gap:14px}
-.paper-top{display:flex;justify-content:space-between;font:400 9.5px var(--mono);letter-spacing:.12em;color:#625C52}
-.paper-crest svg{width:34px;height:auto;margin:0 auto 4px}
-.paper-crest small{display:block;font:400 9px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#625C52}
-.paper-crest h3{margin:4px 0 0;font:italic 500 30px/1 var(--mark)}
-.paper-alias{font:italic 400 34px/1 var(--serif);margin-top:4px}
-.paper-sub{font-size:12px;color:#4B463E;margin-top:-8px}
-.paper-keeper{
-  font:400 24px/1.15 var(--serif);border-bottom:1px solid #BEB5A4;
-  padding-bottom:6px;margin:2px auto;min-width:72%;
-}
-.paper-quote{margin:4px 0;font:italic 400 14px var(--mark);color:#524C43}
-.paper-foot{
-  display:flex;justify-content:space-between;align-items:flex-end;text-align:left;
-  padding-top:10px;border-top:1px solid #D4CCBD;
-  font:400 9px/1.5 var(--mono);letter-spacing:.1em;color:#625C52;
-}
-.wax{
-  width:42px;height:42px;border-radius:50%;background:var(--plum);color:var(--cream);
-  display:grid;place-items:center;font:italic 600 14px var(--mark);
-}
-
-/* ========== COLOPHON ========== */
-.colophon{
-  max-width:1440px;margin:0 auto;padding:52px var(--pad);
+/* ========== ABOUT / SHELTER NOTES (CLEAN EDITORIAL ROW) ========== */
+.notes{
+  max-width:1440px;margin:0 auto;
+  padding:clamp(44px,6vw,76px) var(--pad);
   display:grid;grid-template-columns:1fr;gap:32px;
 }
-@media (min-width:860px){.colophon{grid-template-columns:1.2fr 1fr 1fr;gap:48px}}
-.colophon small{display:block;font:400 10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.colophon blockquote{margin:0;font:400 clamp(26px,3vw,36px)/1.08 var(--serif)}
-.colophon p{margin:8px 0 0;font-size:13px;line-height:1.65;color:var(--ash)}
+@media (min-width:860px){
+  .notes{grid-template-columns:1.3fr 1fr 1fr;gap:56px}
+}
+.notes-quote{
+  margin:0;font:400 clamp(26px,3vw,36px)/1.12 var(--serif);color:var(--fg);
+}
+.notes h3{
+  margin:0 0 10px;font:400 12px var(--mono);letter-spacing:.06em;
+  text-transform:uppercase;color:var(--fg-soft);
+}
+.notes p{
+  margin:0;font:300 13.5px/1.68 var(--sans);color:var(--muted);
+}
 
 footer{
-  max-width:1440px;margin:0 auto;padding:22px var(--pad) 38px;
+  max-width:1440px;margin:0 auto;padding:22px var(--pad) 36px;
   border-top:1px solid var(--line);
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
-  font:400 10.5px var(--mono);letter-spacing:.08em;color:var(--ash);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;
+  font:400 12px var(--sans);color:var(--muted);
 }
-footer nav{display:flex;gap:20px}
-footer nav a:hover{color:var(--cream)}
+footer nav{display:flex;gap:22px}
+footer nav a:hover{color:var(--fg)}
 
 /* ========== DIALOGS ========== */
 dialog{
-  border:1px solid var(--line-hi);background:var(--night);color:var(--cream);padding:0;
-  max-width:min(1040px,96vw);width:100%;max-height:92dvh;overflow:auto;
-  box-shadow:0 36px 100px rgba(0,0,0,.85);
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--fg);padding:0;
+  max-width:min(980px,94vw);width:100%;max-height:92dvh;overflow:auto;
+  box-shadow:0 32px 90px rgba(0,0,0,.75);
 }
-dialog::backdrop{background:rgba(4,5,6,.82);backdrop-filter:blur(6px)}
+dialog::backdrop{background:rgba(6,7,8,.8);backdrop-filter:blur(4px)}
 .d-grid{display:grid;grid-template-columns:1fr}
-@media (min-width:860px){.d-grid{grid-template-columns:.95fr 1.05fr}}
+@media (min-width:840px){.d-grid{grid-template-columns:1fr 1fr}}
 .d-stage{
   position:relative;min-height:340px;display:grid;place-items:center;padding:48px 28px;
-  background:radial-gradient(62% 58% at 50% 46%, color-mix(in srgb, var(--tone, #A4532F) 46%, #1B2123) 0%, #0B0E10 84%);
-  border-bottom:1px solid var(--line);
+  background:var(--stage);border-bottom:1px solid var(--line);
 }
-@media (min-width:860px){.d-stage{border-bottom:0;border-right:1px solid var(--line);min-height:580px}}
-.d-stage img{max-width:84%;max-height:440px;object-fit:contain;filter:drop-shadow(0 28px 36px rgba(0,0,0,.72))}
-.d-top-btns{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between}
-.d-top-btns button{
-  padding:7px 12px;background:rgba(9,11,12,.75);border:1px solid var(--line-hi);
-  font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;
+@media (min-width:840px){.d-stage{border-bottom:0;border-right:1px solid var(--line);min-height:540px}}
+.d-stage img{max-width:82%;max-height:420px;object-fit:contain;filter:drop-shadow(0 24px 32px rgba(0,0,0,.6))}
+.d-top-btns{
+  position:absolute;top:16px;left:18px;right:18px;
+  display:flex;justify-content:space-between;font-size:12.5px;color:var(--fg-soft);
 }
-.d-body{padding:clamp(22px,3.4vw,38px);display:flex;flex-direction:column;gap:14px}
-.d-kicker{display:flex;justify-content:space-between;font:400 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.d-body h2{margin:0;font:italic 400 clamp(36px,4.2vw,48px)/.95 var(--serif)}
-.d-title{margin:-6px 0 0;color:var(--bone);font-size:14px}
-.d-price-bar{
-  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
-  padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-}
-.d-price-bar strong{font:400 22px var(--mono)}
-.d-tag{padding:3px 9px;border:1px solid var(--line-hi);font:400 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bone)}
-.d-story-card{padding:16px 18px;background:var(--obsidian);border-left:2px solid var(--gold)}
-.d-story-card small{display:block;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-.d-story-card p{margin:0;font:400 17.5px/1.44 var(--serif)}
-.d-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
-.d-facts div{padding:10px 12px;border:1px solid var(--line);background:rgba(9,11,12,.45)}
-.d-facts dt{font:400 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ash);margin-bottom:4px}
-.d-facts dd{margin:0;font-size:12.5px;color:var(--bone)}
-.d-actions{margin-top:auto;padding-top:10px;display:grid;grid-template-columns:1fr 46px;gap:10px}
+.d-top-btns button:hover{color:var(--fg)}
 
-#bagDlg{max-width:460px;margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-top:0;border-right:0;border-bottom:0}
-.bag-pane{padding:26px;min-height:100%;display:flex;flex-direction:column;gap:16px}
-.bag-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.bag-head h2{margin:0;font:400 28px/1 var(--serif)}
-.bag-items{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.bag-items li{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.bag-thumb{width:60px;height:72px;background:var(--obsidian);display:grid;place-items:center;padding:6px;border:1px solid var(--line)}
+.d-body{padding:clamp(24px,3.4vw,40px);display:flex;flex-direction:column;gap:16px}
+.d-kicker{
+  display:flex;justify-content:space-between;
+  font:400 11px var(--mono);color:var(--muted);
+}
+.d-body h2{margin:0;font:italic 400 clamp(34px,4vw,46px)/1 var(--serif)}
+.d-title{margin:-8px 0 0;color:var(--muted);font-size:13.5px}
+.d-price-line{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.d-price-line strong{font:400 18px var(--mono);font-weight:400}
+.d-price-line span{font:400 12px var(--mono);color:var(--muted)}
+.d-story{margin:0;font:400 17px/1.5 var(--serif);color:var(--fg-soft)}
+
+.d-facts{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:4px 0 0;
+  padding-top:14px;border-top:1px solid var(--line);
+}
+.d-facts dt{font:400 10.5px var(--mono);color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.d-facts dd{margin:0;font-size:12.5px;color:var(--fg-soft)}
+.d-actions{
+  margin-top:auto;padding-top:16px;
+  display:grid;grid-template-columns:1fr 44px;gap:10px;
+}
+.btn-icon{
+  height:42px;border:1px solid var(--line-strong);
+  display:grid;place-items:center;color:var(--fg-soft);
+}
+.btn-icon:hover{border-color:var(--fg);color:var(--fg)}
+
+#bagDlg{max-width:440px;margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-top:0;border-right:0;border-bottom:0}
+.bag-pane{padding:28px;min-height:100%;display:flex;flex-direction:column;gap:18px}
+.bag-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.bag-head h2{margin:0;font:400 26px/1 var(--serif)}
+.bag-items{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.bag-items li{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.bag-thumb{width:56px;height:68px;background:var(--stage);display:grid;place-items:center;padding:6px}
 .bag-thumb img{max-height:100%;object-fit:contain}
-.ship-bar{height:3px;background:var(--obsidian)}
-.ship-bar i{display:block;height:100%;background:var(--gold)}
-.bag-sum{display:grid;grid-template-columns:1fr auto;gap:8px;padding-top:12px;border-top:1px solid var(--line);font:400 12px var(--mono)}
+.bag-sum{
+  display:grid;grid-template-columns:1fr auto;gap:8px;
+  padding-top:14px;border-top:1px solid var(--line);font:400 12.5px var(--mono);color:var(--fg-soft);
+}
 
 .toast{
-  position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);
-  background:var(--cream);color:var(--void);padding:10px 18px;
-  font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);
+  background:var(--fg);color:var(--bg);padding:9px 18px;
+  font:400 12px var(--sans);
   opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -484,173 +518,161 @@ dialog::backdrop{background:rgba(4,5,6,.82);backdrop-filter:blur(6px)}
 </head>
 <body>
 
-<!-- FLOATING MINIMAL HUD -->
-<header class="hud">
-  <a class="hud-brand" href="#top" aria-label="Next Keeper Home">
-    <span class="hud-monogram" aria-hidden="true">NK</span>
-    <span class="hud-brand-text">
-      <strong>Next Keeper</strong>
-      <small>Venice Beach · Shelter</small>
-    </span>
-  </a>
+<header class="site-header">
+  <a class="brand-wordmark" href="#top">Next Keeper</a>
 
-  <nav class="hud-center" aria-label="Shelter sections">
-    <a href="#atelierHero">Tonight’s Resident</a>
-    <a href="#archiveSection">The Residents</a>
-    <a href="#certificateSection">Certificate</a>
-    <a href="#policySection">Free US Ship $55+</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#archiveSection">Residents</a>
+    <a href="#provenanceSection">Provenance</a>
+    <a href="#notesSection">Shelter</a>
   </nav>
 
-  <div class="hud-actions">
-    <button class="hud-link" id="searchBtn" type="button">Search</button>
-    <button class="hud-link" id="savedHudBtn" type="button">Saved (<span id="savedHudN">0</span>)</button>
-    <button class="hud-link" id="bagHudBtn" type="button">Bag <span class="gold-dot" id="bagHudN">0</span></button>
+  <div class="header-tools">
+    <button class="tool-btn" id="searchBtn" type="button">Search</button>
+    <button class="tool-btn" id="savedHudBtn" type="button">Saved (<span id="savedHudN">0</span>)</button>
+    <button class="tool-bag" id="bagHudBtn" type="button">Bag (<span id="bagHudN">0</span>)</button>
   </div>
 </header>
 
-<div class="search-float" id="searchFloat">
-  <input id="q" type="search" placeholder="Search resident alias, maker, cloth, or size…" aria-label="Search shelter">
-  <button class="hud-link" id="closeSearch" type="button">Close</button>
+<div class="search-bar" id="searchBar">
+  <div class="search-bar-in">
+    <input id="q" type="search" placeholder="Search by name, garment, fabric, or size…" aria-label="Search residents">
+    <button id="closeSearch" type="button">Close</button>
+  </div>
 </div>
 
 <main id="top">
-  <!-- ACT I: VELVET GALLERY STAGE (ZERO HANGERS, PURE FLAT-LAY SCULPTURAL SPOTLIGHT) -->
-  <section class="atelier-hero" id="atelierHero" aria-label="Next Keeper Venice Beach Shelter">
-    <div class="atelier-grid">
-      <div class="atelier-manifesto">
-        <span class="atelier-eyebrow">517 Ocean Front Walk · Venice Beach, CA</span>
+  <!-- HERO -->
+  <section class="hero" id="atelierHero" aria-label="Next Keeper Venice Beach">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-loc">517 Ocean Front Walk · Venice Beach</p>
         <h1>Every piece here is waiting for its next keeper.</h1>
-        <p class="sub-line">We don’t sell clothes. We sell what they’ve been through. Probably.</p>
-        <p class="lead-note">An archival shelter for strictly one-of-one garments with a past. Inspected by hand, named in Latin, and shipped across the United States with a signed adoption certificate.</p>
+        <p class="hero-sub">We don’t sell clothes. We sell what they’ve been through. Probably.</p>
+        <p class="hero-note">A clothing shelter for one-of-one garments. Inspected by hand in Venice, cataloged under a botanical name, and shipped across the United States with a numbered adoption slip.</p>
 
-        <div class="atelier-actions">
-          <a class="btn-gold" href="#archiveSection">Explore All Residents ↓</a>
-          <a class="btn-outline" href="#certificateSection">Preview Certificate</a>
+        <div class="hero-cta-row">
+          <a class="btn-primary" href="#archiveSection">View All Residents</a>
+          <a class="link-quiet" href="#provenanceSection">Archival Slip</a>
         </div>
 
-        <!-- Clean Resident Selector Tabs (Hanger-free flat-lay pieces) -->
-        <div class="atelier-index-strip" id="spotTabs" role="tablist" aria-label="Featured tonight residents"></div>
+        <div class="spot-index" id="spotTabs" role="tablist" aria-label="Featured residents"></div>
       </div>
 
-      <div class="sculpture-stage">
-        <div class="sculpture-frame" id="spotFrame" role="button" tabindex="0" aria-label="Open featured resident dossier">
-          <div class="sculpture-halo" aria-hidden="true"></div>
+      <div class="hero-plate">
+        <div class="plate-canvas" id="spotFrame" role="button" tabindex="0" aria-label="Inspect featured resident">
+          <span class="plate-no" id="pNo">N° DR-0002 · S/M</span>
+          <span class="plate-day" id="pDay">Day 14</span>
           <img id="spotImg" src="studio-cuts/nk-002.webp" alt="Two-Tone Belted Linen Tiered Midi Dress">
         </div>
-        <div class="sculpture-floor" aria-hidden="true"></div>
 
-        <div class="sculpture-caption" aria-live="polite">
-          <div class="sc-top">
-            <span class="sc-alias" id="pAlias">Lavandula</span>
-            <span class="sc-price" id="pPrice">$176</span>
+        <div class="plate-meta" aria-live="polite">
+          <div>
+            <span class="plate-alias" id="pAlias">Lavandula</span>
+            <span class="plate-title" id="pTitle">Two-Tone Belted Linen Tiered Midi Dress</span>
           </div>
-          <div class="sc-meta" id="pMeta">N° DR-0002 · Two-Tone Belted Linen Tiered Midi Dress · Size S/M</div>
-          <p class="sc-hook" id="pHook">“Spent one dry summer in a hillside town and came back three shades calmer.”</p>
-          <div class="sc-foot">
-            <div class="sc-btns">
-              <button class="btn-gold" id="pAdoptBtn" type="button">Adopt · $176</button>
-              <button class="btn-outline" id="pFileBtn" type="button">Read Dossier</button>
-            </div>
-            <div style="display:flex;gap:6px">
-              <button class="btn-outline" id="railPrev" type="button" aria-label="Previous resident" style="padding:0 12px">←</button>
-              <button class="btn-outline" id="railNext" type="button" aria-label="Next resident" style="padding:0 12px">→</button>
-            </div>
+          <span class="plate-price" id="pPrice">$176</span>
+        </div>
+
+        <div class="plate-bar">
+          <p class="plate-hook" id="pHook">“Spent one dry summer in a hillside town and came back three shades calmer.”</p>
+          <div class="plate-actions">
+            <button class="link-quiet" id="pFileBtn" type="button">Dossier</button>
+            <button class="link-quiet" id="pAdoptBtn" type="button" style="color:var(--fg)">Adopt</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ACT II: ASYMMETRIC EDITORIAL EXHIBITION LEDGER -->
-  <section class="archive-sec" id="archiveSection" aria-labelledby="archiveH">
-    <div class="archive-header">
-      <div>
-        <span class="archive-kicker">Inspect &amp; Adopt · Mannequin-Free Standard</span>
-        <h2 id="archiveH">The Residents</h2>
+  <!-- ARCHIVE -->
+  <section class="archive" id="archiveSection" aria-labelledby="archiveH">
+    <div class="archive-bar">
+      <div class="archive-title-group">
+        <h2 id="archiveH">Residents</h2>
+        <span class="archive-count" id="ledgerCount">14 pieces</span>
       </div>
 
-      <div class="filter-ribbon" id="kindTabs" role="group" aria-label="Filter by garment kind"></div>
+      <div class="filter-nav" id="kindTabs" role="group" aria-label="Category filter"></div>
     </div>
 
-    <div class="archive-tools">
-      <div class="tool-group">
-        <span id="ledgerCount">14 residents waiting</span>
-        <span>·</span>
-        <button class="f-tab" id="savedFilterBtn" type="button" aria-pressed="false">Saved Only</button>
-        <button class="f-tab" id="under100FilterBtn" type="button" aria-pressed="false">Under $100</button>
+    <div class="sub-filters">
+      <div class="sub-left">
+        <button class="f-btn" id="savedFilterBtn" type="button" aria-pressed="false">Saved</button>
+        <button class="f-btn" id="under100FilterBtn" type="button" aria-pressed="false">Under $100</button>
+        <span>Free US shipping from $55</span>
       </div>
 
-      <div class="tool-group">
-        <select class="minimal-sel" id="sizeSel" aria-label="Filter by size"><option value="">Any Size</option></select>
-        <select class="minimal-sel" id="sortSel" aria-label="Sort order">
-          <option value="longest">Longest Waiting First</option>
-          <option value="newest">Newest Arrivals</option>
-          <option value="low">Adoption Fee: Low → High</option>
-          <option value="high">Adoption Fee: High → Low</option>
+      <div class="sub-right">
+        <select class="clean-select" id="sizeSel" aria-label="Filter by size"><option value="">All sizes</option></select>
+        <select class="clean-select" id="sortSel" aria-label="Sort residents">
+          <option value="longest">Sort: Longest waiting</option>
+          <option value="newest">Sort: Newest intake</option>
+          <option value="low">Price: Low to high</option>
+          <option value="high">Price: High to low</option>
         </select>
       </div>
     </div>
 
-    <div class="editorial-flow" id="editorialGrid" aria-live="polite"></div>
+    <div class="residents-grid" id="editorialGrid" aria-live="polite"></div>
   </section>
 
-  <!-- ACT III: ARCHIVAL ADOPTION CERTIFICATE -->
-  <section class="cert-desk" id="certificateSection" aria-labelledby="certH">
-    <div class="cert-desk-in">
-      <div class="desk-copy">
-        <span class="archive-kicker">In Every Box · 5.5 × 8.5″ Archival Stock</span>
+  <!-- PROVENANCE SLIP -->
+  <section class="provenance" id="provenanceSection" aria-labelledby="certH">
+    <div class="provenance-in">
+      <div class="prov-copy">
+        <p class="prov-label">Included With Every Parcel</p>
         <h2 id="certH">Signed over to its next keeper.</h2>
-        <p>When a resident leaves our Venice Beach rail, it comes down for good. Inside the parcel travels a numbered adoption certificate recording its botanical alias, verified provenance, and your name.</p>
+        <p>When a garment leaves our Venice rail, its file closes permanently. Each box includes an archival adoption slip recording its catalog number, botanical name, intake notes, and the new keeper on record.</p>
 
-        <div class="desk-inputs">
-          <div>
-            <label for="cNameIn">Write your name on the record</label>
-            <input id="cNameIn" type="text" placeholder="e.g. Elena Vance" maxlength="34" autocomplete="off">
-          </div>
-          <div>
-            <label for="cPieceIn">Select resident</label>
+        <div class="prov-fields">
+          <div class="prov-field">
+            <label for="cPieceIn">Resident</label>
             <select id="cPieceIn"></select>
           </div>
+          <div class="prov-field">
+            <label for="cNameIn">Keeper name (optional)</label>
+            <input id="cNameIn" type="text" placeholder="Add your name" maxlength="34" autocomplete="off">
+          </div>
         </div>
       </div>
 
-      <div class="paper-card" aria-live="polite">
-        <div class="paper-frame">
-          <div class="paper-top">
-            <span id="certNo">FILE N° CT-0091</span>
-            <span>VENICE BEACH, CA</span>
+      <div class="archival-slip" aria-live="polite">
+        <div class="slip-row">
+          <span id="certNo">N° CT-0091</span>
+          <span>517 OCEAN FRONT WALK</span>
+        </div>
+
+        <div class="slip-body">
+          <div class="slip-alias" id="certAlias">Salvia</div>
+          <div class="slip-garment" id="certGarment">Monica Nera Fringed Tweed Cropped Jacket</div>
+
+          <div class="slip-keeper-block">
+            <span class="slip-keeper-label">Next Keeper</span>
+            <span class="slip-keeper-name" id="certKeeper">Unassigned</span>
           </div>
-          <div class="paper-crest">
-            <small>Certificate of Adoption</small>
-            <h3>Next Keeper</h3>
-          </div>
-          <div class="paper-alias" id="certAlias">Salvia</div>
-          <div class="paper-sub" id="certGarment">Monica Nera Fringed Tweed Cropped Jacket</div>
-          <div class="paper-keeper" id="certKeeper">Your Name Here</div>
-          <p class="paper-quote">“Every story is true. Some more than others.”</p>
-          <div class="paper-foot">
-            <div>DECEMBER 2026<br>NEXT KEEPER BY HERON CA</div>
-            <div class="wax">NK</div>
-          </div>
+        </div>
+
+        <div class="slip-foot">
+          <span>Every story is true. Some more than others.</span>
+          <span>Next Keeper</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- COLOPHON -->
-  <section class="colophon" id="policySection" aria-label="Shelter notes">
+  <!-- SHELTER NOTES -->
+  <section class="notes" id="notesSection" aria-label="Shelter information">
     <div>
-      <small>Shelter Ethos</small>
-      <blockquote>Every story is true.<br><em>Some more than others.</em></blockquote>
-      <p>Measurements, fabric health, and labels are checked by hand. The stories are how the keeper remembers them.</p>
+      <blockquote class="notes-quote">Every story is true.<br><em>Some more than others.</em></blockquote>
     </div>
     <div>
-      <small>US Shipping ($55+ Free)</small>
-      <p>Ships across the United States from 517 Ocean Front Walk, Venice Beach. Free US shipping on orders $55+ through December 31, 2027 ($6.99 below). Photographed prior to sealing.</p>
+      <h3>US Shipping</h3>
+      <p>Dispatched from 517 Ocean Front Walk, Venice Beach. Complimentary US shipping on orders $55+ through December 31, 2027 ($6.99 below). Photographed prior to packing.</p>
     </div>
     <div>
-      <small>Intake Accuracy Guarantee</small>
-      <p>Each resident is one of one. Adoptions are final except if a piece arrives different from its intake dossier—send photos within 3 days of delivery for inspection and refund or exchange.</p>
+      <h3>Intake Standard</h3>
+      <p>Every piece is one of one and inspected by hand. Sales are final unless a garment arrives different from its dossier; send photos within 3 days of delivery for full resolution.</p>
     </div>
   </section>
 </main>
@@ -684,14 +706,12 @@ const store = {
 
 const KINDS = [
   { id:"", label:"All" },
-  { id:"jackets", label:"Outerwear", tone:"#A4532F", glow:"rgba(164,83,47,.30)" },
-  { id:"dresses", label:"Dresses", tone:"#6B2A33", glow:"rgba(107,42,51,.34)" },
-  { id:"tops", label:"Tops & Linen", tone:"#1F5A5C", glow:"rgba(31,90,92,.32)" },
-  { id:"accessories", label:"Bags", tone:"#5B6636", glow:"rgba(91,102,54,.30)" },
-  { id:"shoes", label:"Footwear", tone:"#2F4466", glow:"rgba(47,68,102,.34)" }
+  { id:"jackets", label:"Outerwear" },
+  { id:"dresses", label:"Dresses" },
+  { id:"tops", label:"Tops" },
+  { id:"accessories", label:"Bags" },
+  { id:"shoes", label:"Footwear" }
 ];
-const TONE = Object.fromEntries(KINDS.filter(k => k.id).map(k => [k.id, k.tone]));
-const GLOW = Object.fromEntries(KINDS.filter(k => k.id).map(k => [k.id, k.glow]));
 
 const RESIDENTS = [
   {
@@ -846,39 +866,38 @@ function toast(msg){
   t.textContent = msg;
   t.classList.add("on");
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => t.classList.remove("on"), 2300);
+  toast.t = setTimeout(() => t.classList.remove("on"), 2200);
 }
 
-/* ---------- ACT I: HANGER-FREE FLAT-LAY SCULPTURAL SPOTLIGHT ---------- */
+/* ---------- HERO FEATURED RESIDENTS (FLAT-LAY ONLY) ---------- */
 const spotItems = RESIDENTS.filter(r => !r.img.includes("hanger-")).slice(0, 5);
 let railIdx = 0;
 
 function buildRail(){
-  $("#spotTabs").innerHTML = spotItems.map((r, i) => `
-    <button class="spot-pill" type="button" role="tab" data-spot-idx="${i}" aria-selected="${i === 0}">
-      0${i + 1} · ${esc(r.name)}
-    </button>
-  `).join("");
+  $("#spotTabs").innerHTML = spotItems.map((r, i) =>
+    `<button class="spot-tab" type="button" role="tab" data-spot-idx="${i}" aria-selected="${i === 0}">${esc(r.name)}</button>`
+  ).join("");
 }
 
 function setRailActive(idx){
   railIdx = (idx + spotItems.length) % spotItems.length;
   const r = spotItems[railIdx];
-  document.querySelectorAll(".spot-pill").forEach((el, i) => {
+  document.querySelectorAll(".spot-tab").forEach((el, i) => {
     el.setAttribute("aria-selected", String(i === railIdx));
   });
-  $("#atelierHero").style.setProperty("--active-glow", GLOW[r.kind] || "rgba(107,42,51,.36)");
   const img = $("#spotImg");
   img.src = r.img;
   img.alt = r.title;
   $("#spotFrame").dataset.open = r.no;
+  $("#pNo").textContent = `N° ${r.no} · ${r.size}`;
+  $("#pDay").textContent = `Day ${r.days}`;
   $("#pAlias").textContent = r.name;
+  $("#pTitle").textContent = r.title;
   $("#pPrice").textContent = money(r.price);
-  $("#pMeta").textContent = `N° ${r.no} · ${r.title} · Size ${r.size} · Day ${r.days}`;
   $("#pHook").textContent = `“${r.hook}”`;
   const inBag = bag.includes(r.no);
   const ab = $("#pAdoptBtn");
-  ab.textContent = inBag ? "In Bag ✓" : `Adopt · ${money(r.price)}`;
+  ab.textContent = inBag ? "In Bag" : "Adopt";
   ab.dataset.adopt = r.no;
   $("#pFileBtn").dataset.open = r.no;
 }
@@ -888,15 +907,13 @@ $("#spotTabs").addEventListener("click", e => {
   if (b) setRailActive(Number(b.dataset.spotIdx));
 });
 $("#spotFrame").addEventListener("click", () => openDossier($("#spotFrame").dataset.open));
-$("#railPrev").addEventListener("click", () => setRailActive(railIdx - 1));
-$("#railNext").addEventListener("click", () => setRailActive(railIdx + 1));
 
-/* ---------- ACT II: ASYMMETRIC EDITORIAL FLOW ---------- */
-const heartSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20.5s-7.2-4.5-7.2-10.3a4.2 4.2 0 0 1 7.2-2.8 4.2 4.2 0 0 1 7.2 2.8c0 5.8-7.2 10.3-7.2 10.3Z"/></svg>';
+/* ---------- ARCHIVE ---------- */
+const heartSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20.5s-7.2-4.5-7.2-10.3a4.2 4.2 0 0 1 7.2-2.8 4.2 4.2 0 0 1 7.2 2.8c0 5.8-7.2 10.3-7.2 10.3Z"/></svg>';
 
 function renderKindTabs(){
   $("#kindTabs").innerHTML = KINDS.map(k =>
-    `<button class="f-tab" type="button" data-kind="${k.id}" aria-pressed="${state.kind === k.id}">${esc(k.label)}</button>`
+    `<button class="f-btn" type="button" data-kind="${k.id}" aria-pressed="${state.kind === k.id}">${esc(k.label)}</button>`
   ).join("");
 }
 
@@ -921,7 +938,7 @@ function filteredList(){
 function renderArchive(){
   const list = filteredList();
   const longest = RESIDENTS.reduce((m, r) => (!m || r.days > m.days ? r : m), null);
-  $("#ledgerCount").textContent = `${list.length} ${list.length === 1 ? "resident" : "residents"} waiting`;
+  $("#ledgerCount").textContent = `${list.length} ${list.length === 1 ? "piece" : "pieces"}`;
   $("#savedHudN").textContent = saved.size;
   $("#bagHudN").textContent = bag.length;
   $("#savedFilterBtn").setAttribute("aria-pressed", String(state.savedOnly));
@@ -931,33 +948,33 @@ function renderArchive(){
     const isLong = longest && longest.no === r.no;
     const isSaved = saved.has(r.no);
     const inBag = bag.includes(r.no);
-    return `<article class="res-entry" style="--tone:${TONE[r.kind] || "#2F4466"}">
-      <div class="res-stage">
-        <span class="stamp-no">N° ${esc(r.no)} · ${esc(r.size)}</span>
-        <button class="save-pin" type="button" data-save="${esc(r.no)}" aria-pressed="${isSaved}" aria-label="Save ${esc(r.name)}">${heartSvg}</button>
+    return `<article class="res-card">
+      <div class="res-media">
+        <span class="res-top-meta">${esc(r.no)} · ${esc(r.size)}</span>
+        <button class="save-btn" type="button" data-save="${esc(r.no)}" aria-pressed="${isSaved}" aria-label="Save ${esc(r.name)}">${heartSvg}</button>
         <img src="${esc(r.img)}" alt="${esc(r.title)}" loading="lazy">
-        <span class="stamp-day${isLong ? " is-longest" : ""}">Day ${r.days}${isLong ? " · Longest Here" : ""}</span>
-        <button class="res-hit" type="button" data-open="${esc(r.no)}"><span class="sr">Open ${esc(r.name)} file</span></button>
+        <span class="res-wait${isLong ? " longest" : ""}">Day ${r.days}${isLong ? " · Longest waiting" : ""}</span>
+        <button class="res-hit" type="button" data-open="${esc(r.no)}"><span class="sr">Inspect ${esc(r.name)}</span></button>
       </div>
-      <div class="res-plaque">
-        <div class="plaque-row">
-          <h3 class="plaque-alias">${esc(r.name)}</h3>
-          <span class="plaque-price">${money(r.price)}</span>
+      <div class="res-info">
+        <div class="res-head">
+          <h3 class="res-name">${esc(r.name)}</h3>
+          <span class="res-price">${money(r.price)}</span>
         </div>
-        <p class="plaque-garment">${esc(r.title)}</p>
-        <p class="plaque-quote">“${esc(r.hook)}”</p>
-        <div class="plaque-foot">
-          <button class="adopt-inline${inBag ? " in-bag" : ""}" type="button" data-adopt="${esc(r.no)}">${inBag ? "In Adoption Bag ✓" : "Adopt Resident →"}</button>
-          <button class="file-inline" type="button" data-open="${esc(r.no)}">Read Dossier</button>
+        <p class="res-garment">${esc(r.title)}</p>
+        <p class="res-hook">“${esc(r.hook)}”</p>
+        <div class="res-actions">
+          <button class="act-adopt${inBag ? " in-bag" : ""}" type="button" data-adopt="${esc(r.no)}">${inBag ? "In Bag" : "Adopt"}</button>
+          <button class="act-dossier" type="button" data-open="${esc(r.no)}">Dossier</button>
         </div>
       </div>
     </article>`;
-  }).join("") : `<div style="grid-column:1/-1;padding:64px 20px;text-align:center;border:1px solid var(--line)">
-    <p style="font:400 24px var(--serif);margin:0 0 14px">No resident matches those filters.</p>
-    <button class="btn-outline" type="button" id="resetAll">Reset Ledger</button>
+  }).join("") : `<div style="grid-column:1/-1;padding:64px 20px;text-align:center;border-top:1px solid var(--line)">
+    <p style="font:400 24px var(--serif);margin:0 0 16px">No residents match your selection.</p>
+    <button class="link-quiet" type="button" id="resetAll">Reset filters</button>
   </div>`;
 
-  setRailActive(railIdx, false);
+  setRailActive(railIdx);
 }
 
 /* ---------- DOSSIER & BAG DIALOGS ---------- */
@@ -968,40 +985,35 @@ function openDossier(no){
   if (!r) return;
   const inBag = bag.includes(r.no);
   const isSaved = saved.has(r.no);
-  dDlg.innerHTML = `<div class="d-grid" style="--tone:${TONE[r.kind] || "#A4532F"}">
+  dDlg.innerHTML = `<div class="d-grid">
     <div class="d-stage">
       <div class="d-top-btns">
-        <button type="button" data-close>← Back</button>
-        <button type="button" data-share="${esc(r.no)}">Share File</button>
+        <button type="button" data-close>Close</button>
+        <button type="button" data-share="${esc(r.no)}">Copy link</button>
       </div>
       <img src="${esc(r.img)}" alt="${esc(r.title)}">
     </div>
     <div class="d-body">
-      <div class="d-kicker"><span>Intake Dossier · N° ${esc(r.no)}</span><span>Day ${r.days} at Shelter</span></div>
+      <div class="d-kicker"><span>N° ${esc(r.no)}</span><span>Day ${r.days}</span></div>
       <h2 id="dModalTitle">${esc(r.name)}</h2>
       <p class="d-title">${esc(r.title)}</p>
-      <div class="d-price-bar">
+      <div class="d-price-line">
         <strong>${money(r.price)}</strong>
-        <span class="d-tag">Size ${esc(r.size)}</span>
-        <span class="d-tag">1 of 1</span>
-        <span class="d-tag">${r.price >= FREE_SHIP ? "Free US Shipping" : "$55+ Ships Free"}</span>
+        <span>Size ${esc(r.size)} · One of one</span>
       </div>
-      <div class="d-story-card">
-        <small>From the Keeper</small>
-        <p>${esc(r.story)}</p>
-      </div>
+      <p class="d-story">${esc(r.story)}</p>
       <dl class="d-facts">
-        <div><dt>Health</dt><dd>${esc(r.health)}</dd></div>
-        <div><dt>Temperament</dt><dd>${esc(r.temperament)}</dd></div>
-        <div><dt>Provenance</dt><dd>${esc(r.origin)}</dd></div>
-        <div><dt>Intake Date</dt><dd>${esc(r.arrived)}</dd></div>
+        <div><dt>Condition</dt><dd>${esc(r.health)}</dd></div>
+        <div><dt>Character</dt><dd>${esc(r.temperament)}</dd></div>
+        <div><dt>Origin</dt><dd>${esc(r.origin)}</dd></div>
+        <div><dt>Intake</dt><dd>${esc(r.arrived)}</dd></div>
       </dl>
       <div class="d-actions">
-        <button class="btn-gold" type="button" data-adopt="${esc(r.no)}" data-bag-now="1" style="height:46px">
-          ${inBag ? "In Your Bag · Open Bag →" : `Adopt ${esc(r.name)} · ${money(r.price)}`}
+        <button class="btn-primary" type="button" data-adopt="${esc(r.no)}" style="width:100%;text-align:center">
+          ${inBag ? "In Bag · View Bag" : `Adopt ${esc(r.name)} · ${money(r.price)}`}
         </button>
-        <button class="btn-outline" type="button" data-save="${esc(r.no)}" aria-pressed="${isSaved}" style="height:46px;padding:0;display:grid;place-items:center">
-          ${isSaved ? heartSvg.replace('fill="none"', 'fill="#D95C4A"').replace('stroke="currentColor"', 'stroke="#D95C4A"') : heartSvg}
+        <button class="btn-icon" type="button" data-save="${esc(r.no)}" aria-pressed="${isSaved}" aria-label="Save">
+          ${isSaved ? heartSvg.replace('fill="none"', 'fill="currentColor"') : heartSvg}
         </button>
       </div>
     </div>
@@ -1017,52 +1029,51 @@ function openBag(){
 
   bDlg.innerHTML = `<div class="bag-pane">
     <div class="bag-head">
-      <h2 id="bModalTitle">Adoption Bag (${items.length})</h2>
-      <button class="hud-link" type="button" data-close>Close</button>
+      <h2 id="bModalTitle">Bag (${items.length})</h2>
+      <button class="tool-btn" type="button" data-close>Close</button>
     </div>
     ${items.length ? `
       <ul class="bag-items">
         ${items.map(r => `<li>
           <div class="bag-thumb"><img src="${esc(r.img)}" alt=""></div>
           <div>
-            <strong style="font:italic 400 22px/1 var(--serif);display:block">${esc(r.name)}</strong>
-            <small style="font:400 11px var(--mono);color:var(--ash)">${money(r.price)} · Size ${esc(r.size)} · N° ${esc(r.no)}</small>
+            <strong style="font:italic 400 22px/1 var(--serif);display:block;font-weight:400">${esc(r.name)}</strong>
+            <small style="font:400 11.5px var(--mono);color:var(--muted)">${money(r.price)} · Size ${esc(r.size)}</small>
           </div>
-          <button class="hud-link" type="button" data-remove="${esc(r.no)}" style="font-size:10px">Remove</button>
+          <button class="tool-btn" type="button" data-remove="${esc(r.no)}" style="font-size:12px">Remove</button>
         </li>`).join("")}
       </ul>
-      <div class="ship-bar"><i style="width:${Math.min(100, (sub / FREE_SHIP) * 100)}%"></i></div>
-      <p style="margin:0;font:400 11px var(--mono);color:var(--gold)">
-        ${free ? "✓ Free US shipping unlocked." : `${money(FREE_SHIP - sub)} away from free US shipping.`}
+      <p style="margin:0;font:400 12px var(--sans);color:var(--muted)">
+        ${free ? "Complimentary US shipping included." : `Add ${money(FREE_SHIP - sub)} for complimentary US shipping.`}
       </p>
       <div class="bag-sum">
         <span>Subtotal</span><span>${money(sub)}</span>
         <span>US Shipping</span><span>${free ? "Free" : money(ship)}</span>
-        <span>Signed Certificate</span><span>Included</span>
-        <strong style="padding-top:6px;color:var(--cream)">Total</strong><strong style="padding-top:6px;color:var(--cream)">${money(sub + ship)}</strong>
+        <span>Archival Slip</span><span>Included</span>
+        <strong style="padding-top:8px;color:var(--fg);font-weight:400">Total</strong><strong style="padding-top:8px;color:var(--fg);font-weight:400">${money(sub + ship)}</strong>
       </div>
-    ` : `<p style="color:var(--ash);font:400 12.5px var(--mono);margin:24px 0">No residents in your bag yet.</p>`}
+    ` : `<p style="color:var(--muted);font-size:13.5px;margin:24px 0">Your bag is empty.</p>`}
     <div style="margin-top:auto;display:grid;gap:10px">
-      <button class="btn-gold" id="goSquare" type="button" style="height:46px;width:100%" ${items.length ? "" : "disabled"}>
-        ${STUDIO ? "Square Checkout (Studio Preview)" : `Checkout via Square · ${money(sub + ship)}`}
+      <button class="btn-primary" id="goSquare" type="button" style="width:100%;text-align:center" ${items.length ? "" : "disabled"}>
+        ${STUDIO ? "Checkout (Studio Preview)" : `Checkout · ${money(sub + ship)}`}
       </button>
-      <p style="margin:0;font-size:11.5px;color:var(--ash)">Ships from Venice Beach to US addresses with pre-packing inspection photos.</p>
+      <p style="margin:0;font-size:11.5px;color:var(--muted)">Dispatched from Venice Beach to US addresses.</p>
     </div>
   </div>`;
   if (!bDlg.open) bDlg.showModal();
   const gs = $("#goSquare");
-  if (gs) gs.addEventListener("click", () => toast("Studio preview mode · Flip STUDIO=false for live Square link"));
+  if (gs) gs.addEventListener("click", () => toast("Studio preview · Live Square checkout opens at launch"));
 }
 
-/* ---------- CERTIFICATE ---------- */
+/* ---------- ARCHIVAL SLIP ---------- */
 function syncCert(){
   const r = byNo.get($("#cPieceIn").value) || RESIDENTS[0];
-  $("#certNo").textContent = `FILE N° ${r.no}`;
+  $("#certNo").textContent = `N° ${r.no}`;
   $("#certAlias").textContent = r.name;
   $("#certGarment").textContent = r.title;
-  $("#certKeeper").textContent = $("#cNameIn").value.trim() || "Your Name Here";
+  $("#certKeeper").textContent = $("#cNameIn").value.trim() || "Unassigned";
 }
-$("#cPieceIn").innerHTML = RESIDENTS.map(r => `<option value="${esc(r.no)}">${esc(r.name)} · N° ${esc(r.no)}</option>`).join("");
+$("#cPieceIn").innerHTML = RESIDENTS.map(r => `<option value="${esc(r.no)}">${esc(r.name)} (${esc(r.no)})</option>`).join("");
 $("#cNameIn").addEventListener("input", syncCert);
 $("#cPieceIn").addEventListener("change", syncCert);
 syncCert();
@@ -1080,14 +1091,13 @@ document.addEventListener("click", e => {
   if (!t) return;
   if (t.dataset.close !== undefined) { t.closest("dialog")?.close(); return; }
   if (t.dataset.share) {
-    navigator.clipboard?.writeText(location.origin + location.pathname + "#r-" + t.dataset.share).then(() => toast("Dossier link copied"));
+    navigator.clipboard?.writeText(location.origin + location.pathname + "#r-" + t.dataset.share).then(() => toast("Link copied"));
     return;
   }
   if (t.dataset.save) {
     const no = t.dataset.save;
     saved.has(no) ? saved.delete(no) : saved.add(no);
     store.set("saved", [...saved]);
-    toast(saved.has(no) ? `${byNo.get(no).name} saved` : "Removed");
     renderArchive();
     if (dDlg.open) openDossier(no);
     return;
@@ -1096,7 +1106,6 @@ document.addEventListener("click", e => {
     const no = t.dataset.adopt;
     if (!bag.includes(no)) {
       bag.push(no); store.set("bag", bag);
-      toast(`${byNo.get(no).name} added to bag`);
       renderArchive();
     }
     if (dDlg.open) dDlg.close();
@@ -1115,11 +1124,11 @@ document.addEventListener("click", e => {
 });
 
 $("#searchBtn").addEventListener("click", () => {
-  const on = !$("#searchFloat").classList.contains("on");
-  $("#searchFloat").classList.toggle("on", on);
+  const on = !$("#searchBar").classList.contains("on");
+  $("#searchBar").classList.toggle("on", on);
   if (on) $("#q").focus();
 });
-$("#closeSearch").addEventListener("click", () => $("#searchFloat").classList.remove("on"));
+$("#closeSearch").addEventListener("click", () => $("#searchBar").classList.remove("on"));
 $("#q").addEventListener("input", e => { state.q = e.target.value; renderArchive(); });
 $("#savedFilterBtn").addEventListener("click", () => { state.savedOnly = !state.savedOnly; renderArchive(); });
 $("#savedHudBtn").addEventListener("click", () => { state.savedOnly = true; renderArchive(); $("#archiveSection").scrollIntoView({ behavior:"smooth" }); });
@@ -1129,12 +1138,12 @@ $("#sizeSel").addEventListener("change", e => { state.size = e.target.value; ren
 $("#sortSel").addEventListener("change", e => { state.sort = e.target.value; renderArchive(); });
 
 const sizes = ["S", "S/M", "M", "L", "US 7.5", "US 8", "US 8.5", "US 9", "One size"];
-$("#sizeSel").innerHTML = '<option value="">Any Size</option>' + sizes.map(s => `<option value="${esc(s)}">Size ${esc(s)}</option>`).join("");
+$("#sizeSel").innerHTML = '<option value="">All sizes</option>' + sizes.map(s => `<option value="${esc(s)}">Size ${esc(s)}</option>`).join("");
 
 buildRail();
 renderKindTabs();
 renderArchive();
-setRailActive(0, false);
+setRailActive(0);
 })();
 </script>
 </body>
