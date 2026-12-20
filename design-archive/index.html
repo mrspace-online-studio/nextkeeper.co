@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Damn Denim site önizlemesi</title>
+<meta name="claude:search" content="A working preview of the Damn Denim vintage denim shop: a moving storefront with a large hero, scrolling ticker, category mosaic, waist and size filters, product pages, a slide-in shopping bag and a test checkout, plus an owner admin panel. Two looks to compare: deep indigo night and raw paper editorial. Sample products only.">
+<meta name="description" content="Hand-picked vintage jeans and jackets, kids' denim, bags, shoes and jewelry. Every piece measured flat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bar">Önizleme: örnek ürünler, gerçek Square ve gerçek ödeme yok. <a href="admin/index.html" style="text-decoration:underline">Admin paneli</a> (şifre: preview) · <button onclick="ddResetPreview()" style="background:none;border:0;color:inherit;text-decoration:underline;font:inherit">Baştan başla</button></div>
+<header class="top">
+  <div class="wrap">
+    <nav class="main" id="nav" aria-label="Main"></nav>
+    <a class="logo" href="#/" aria-label="Damn Denim, home">DAMN DENIM</a>
+    <div class="tools">
+      <form class="search" id="searchForm" role="search">
+        <label for="q" class="hide">Search</label>
+        <input id="q" type="search" placeholder="Search" autocomplete="off">
+        <button class="go" aria-label="Search">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
+      </form>
+      <button class="u" id="bagBtn" aria-haspopup="dialog">bag <span id="bagCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"><p class="wrap empty">Loading the shop…</p></main>
+
+<section class="promise">
+  <div class="wrap">
+    <div class="rv"><div class="num">01</div><h3>Measured flat</h3><p>Waist, rise, inseam and leg opening on every pair, so the tag size never surprises you.</p></div>
+    <div class="rv"><div class="num">02</div><h3>Checked by hand</h3><p>Each piece gets a condition grade, and any flaw is shown in the photos.</p></div>
+    <div class="rv"><div class="num">03</div><h3>One of one</h3><p>Every piece is the only one we have. Once it sells, it leaves the shop.</p></div>
+  </div>
+</section>
+
+<footer class="bottom">
+  <div class="big" aria-hidden="true">DAMN DENIM <em>California</em></div>
+  <div class="wrap">
+    <div><p style="margin:0;max-width:280px">Good denim, worth passing on. Vintage from Los Angeles. Checkout is handled by Square.</p></div>
+    <div><h3>Shop</h3><a href="#/new">New in</a><a href="#/c/jeans">Jeans</a><a href="#/c/jackets">Jackets</a><a href="#/c/kids">Kids</a></div>
+    <div><h3>Help</h3><a href="#/page/fit">Size and fit guide</a><a href="#/page/shipping">Shipping and pickup</a><a href="#/page/returns">Returns</a><a href="#/page/contact">Contact</a></div>
+    <div><h3>Legal</h3><a href="#/page/privacy">Privacy policy</a><a href="#/page/terms">Terms of service</a></div>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Your bag">
+  <div class="shade" data-close></div>
+  <div class="panel">
+    <div class="row"><h2>Your bag</h2><button class="small u" data-close style="min-height:44px">Close</button></div>
+    <div id="bagLines"></div>
+    <div id="bagMsg"></div>
+    <div class="row" style="font-size:16px;border-top:1px solid var(--rule);padding-top:16px"><span>Subtotal</span><b id="bagTotal">$0</b></div>
+    <p class="note">Shipping and tax are added on the Square checkout page.</p>
+    <button class="btn red" id="checkoutBtn">Check out</button>
+  </div>
+</div>
+
+<script type="module">import './preview.js'; import './app.js';</script>
+</body>
+</html>

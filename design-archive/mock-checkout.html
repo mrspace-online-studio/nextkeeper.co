@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Test checkout · Damn Denim</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bar" style="background:#C8102E">Test checkout. This page stands in for Square's checkout page. No card is taken.</div>
+<main class="wrap" style="padding:40px 20px;max-width:620px">
+  <h1 style="font-size:30px;margin-bottom:16px">Square checkout (test)</h1>
+  <div id="order">Loading the order…</div>
+  <div id="msg" style="margin:14px 0"></div>
+  <button class="btn red" id="pay" disabled>Pay (test)</button>
+  <a class="btn ghost" href="index.html#/" style="margin-left:8px">Back to the shop</a>
+</main>
+<script type="module">
+import './preview.js';
+const API = (window.DD_API_BASE || '') + '/api';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const id = new URLSearchParams(location.search).get('order') || '';
+const money = c => '$' + (c / 100).toFixed(2);
+const r = await fetch(`${API}/mock/orders/${encodeURIComponent(id)}`);
+if (!r.ok) { document.querySelector('#order').textContent = 'This order was not found.'; }
+else {
+  const d = await r.json();
+  document.querySelector('#order').innerHTML = d.items.map(p => `<div class="line"><div><div class="pname">${esc(p.name)}</div><div class="meta">${esc(p.size)} · <b>${money(p.priceCents || 0)}</b></div></div></div>`).join('') +
+    `<p class="row" style="font-size:18px"><span>Total</span><b>${money(d.order.totalCents)}</b></p><p class="note">Order ${esc(d.order.id)} · ${esc(d.order.state)}</p>`;
+  const btn = document.querySelector('#pay');
+  btn.disabled = d.order.state !== 'OPEN';
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    const p = await fetch(`${API}/mock/orders/${encodeURIComponent(id)}/pay`, { method: 'POST' });
+    const out = await p.json();
+    if (!p.ok) { document.querySelector('#msg').innerHTML = `<div class="alert">${esc(out.error)}</div>`; return; }
+    location.href = 'thanks.html';
+  });
+}
+</script>
+</body>
+</html>

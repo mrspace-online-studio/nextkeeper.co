@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Damn Denim admin önizlemesi</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.adm{padding:24px 20px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.stat{background:#FBFAF7;border:1px solid var(--rule);border-radius:0;padding:14px}
+.stat b{display:block;font-size:26px;font-family:var(--serif);font-weight:400}
+.items{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#FBFAF7;border:1px solid var(--rule);border-radius:0;padding:10px}
+.item .th{width:56px;height:70px;border-radius:0;overflow:hidden;background:#E7E4DD;flex:none}
+.item .th img{width:100%;height:100%;object-fit:cover}
+.item .who{flex:1 1 220px}
+.item .acts{display:flex;flex-wrap:wrap;gap:6px}
+.item .acts .btn{min-height:40px;padding:0 14px;font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:0;background:#E7E4DD;margin-left:6px}
+.badge.sold{background:#FCE8EA;color:#7A0A1C}.badge.hidden{background:#EEE;color:#444}
+form.edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;background:#FBFAF7;border:1px solid var(--rule);border-radius:0;padding:18px;margin:16px 0}
+form.edit label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+form.edit input,form.edit select,form.edit textarea{min-height:44px;border:1px solid #C4C8D0;border-radius:0;padding:8px 12px;font-size:16px;font-weight:400;background:#fff}
+form.edit .full{grid-column:1/-1}
+.pics{display:flex;flex-wrap:wrap;gap:8px}
+.pics img{width:72px;height:90px;object-fit:cover;border-radius:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center">
+  <a class="logo" href="../index.html#/">DAMN DENIM</a><span style="font-weight:700">Admin</span>
+</div></header>
+<div class="bar">Önizleme: şifre preview. Kaydettiklerin yalnız bu tarayıcıda kalır.</div>
+<main class="wrap adm">
+  <section id="login">
+    <h1 style="font-size:28px;margin-bottom:12px">Sign in to the shop admin</h1>
+    <form id="loginForm" style="display:flex;flex-wrap:wrap;gap:10px;max-width:520px">
+      <label for="token" style="flex-basis:100%;font-weight:700">Admin password</label>
+      <input id="token" type="password" autocomplete="current-password" style="flex:1;min-height:44px;border:1px solid #C4C8D0;border-radius:0;padding:0 12px;font-size:16px">
+      <button class="btn">Sign in</button>
+    </form>
+    <div id="loginMsg" style="margin-top:12px"></div>
+  </section>
+
+  <section id="app" class="hide">
+    <div class="row"><h1 style="font-size:28px">Products</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn red" id="newBtn">Add a product</button><button class="btn ghost" id="logout">Sign out</button></div></div>
+    <p class="note" id="squareInfo"></p>
+    <div class="stats" id="stats"></div>
+    <div id="msg"></div>
+
+    <form class="edit hide" id="editForm" novalidate>
+      <h2 class="full" style="font-size:22px" id="formTitle">Add a product</h2>
+      <label class="full">Name<input name="name" required maxlength="120" placeholder="Levi's 501 straight leg"></label>
+      <label>Brand<input name="brand" maxlength="60"></label>
+      <label>Category<select name="category"></select></label>
+      <label>Fit<select name="gender"><option value="women">Women</option><option value="men">Men</option><option value="unisex">Unisex</option><option value="kids">Kids</option></select></label>
+      <label>Tag size<input name="size" maxlength="30" placeholder="W30 L32, M, 4T"></label>
+      <label>Price (USD)<input name="price" inputmode="decimal" required placeholder="68"></label>
+      <label>Condition<select name="condition"><option>Excellent</option><option selected>Very good</option><option>Good</option><option>Fair</option></select></label>
+      <label>Vintage or original<select name="era"><option value="vintage">Vintage</option><option value="original">Damn Denim original</option></select></label>
+      <label data-m="jeans">Waist (in)<input name="waist" inputmode="decimal"></label>
+      <label data-m="jeans">Inseam (in)<input name="inseam" inputmode="decimal"></label>
+      <label data-m="jeans">Rise (in)<input name="rise" inputmode="decimal"></label>
+      <label data-m="jeans">Leg opening (in)<input name="leg" inputmode="decimal"></label>
+      <label data-m="top">Chest, pit to pit (in)<input name="chest" inputmode="decimal"></label>
+      <label data-m="top">Length (in)<input name="length" inputmode="decimal"></label>
+      <label class="full">Description<textarea name="description" rows="4" maxlength="2000"></textarea></label>
+      <label class="full">Photos (front first)<input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple></label>
+      <div class="pics full" id="pics"></div>
+      <label style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" name="visible" checked style="min-height:0;width:20px;height:20px"> Show on website</label>
+      <div class="full" id="formMsg"></div>
+      <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="saveBtn">Save to Square</button><button type="button" class="btn ghost" id="cancelBtn">Cancel</button></div>
+    </form>
+
+    <div class="chips" role="group" aria-label="Show">
+      <button class="chip" data-show="all" aria-pressed="true">All</button>
+      <button class="chip" data-show="sale" aria-pressed="false">For sale</button>
+      <button class="chip" data-show="sold" aria-pressed="false">Sold</button>
+      <button class="chip" data-show="hidden" aria-pressed="false">Hidden</button>
+    </div>
+    <div class="items" id="items"></div>
+  </section>
+</main>
+<script type="module">import '../preview.js'; import './admin.js';</script>
+</body>
+</html>
