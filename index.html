@@ -47,6 +47,8 @@
     footer.sig p{margin:0}
     .sig .dot{color:var(--accent)}
     .sig a{color:var(--ink);text-decoration:underline;text-decoration-color:#D64A28;text-underline-offset:4px;text-decoration-thickness:2px}
+    .sig a{white-space:nowrap}
+    @media (max-width:600px){.sig .dot{display:none}footer.sig{flex-direction:column;align-items:center}}
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   </style>
 </head>
