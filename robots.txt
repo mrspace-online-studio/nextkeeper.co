@@ -31,6 +31,7 @@ User-agent: Perplexity-User
 Allow: /
 Disallow: /admin.html
 Disallow: /no-scrape/
+Disallow: /design-archive/
 
 
 # Diger herkes (Google, Bing vb.)
@@ -38,6 +39,7 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /no-scrape/
+Disallow: /design-archive/
 
 Sitemap: https://nextkeeper.co/sitemap.xml
 Disallow: /studio/
