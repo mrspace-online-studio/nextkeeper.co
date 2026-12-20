@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Next Keeper · Opening Summer 2027</title>
-  <meta name="description" content="Next Keeper, a shelter for clothes with a past. Opening Summer 2027 in Venice Beach.">
+  <meta name="description" content="Next Keeper is a shelter for clothes with a past: one-of-a-kind pre-loved pieces, each with a story, waiting for their next keeper. Opening Summer 2027 in Venice Beach.">
   <meta property="og:title" content="Next Keeper · Opening Summer 2027">
   <meta property="og:description" content="Home for Wayward Garments. Opening Summer 2027 in Venice Beach.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2240 20 320 190%22%3E%3Cpath d=%22M200 104V90c0-10 16-16 16-34 0-18-13-28-26-28-14 0-22 10-22 22M200 110c-24 14-90 46-136 66-14 6-14 18 2 18h268c16 0 16-12 2-18-46-20-112-52-136-66%22 fill=%22none%22 stroke=%22%2313201F%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
@@ -12,29 +12,46 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Geist+Mono&family=Instrument+Serif:ital@0;1&family=Jost:wght@500&display=swap">
   <style>
-    :root{--bg:#F3F2ED;--ink:#13201F;--ink-2:#5A6866;--accent:#493B46;--line:#CFD1C8}
+    :root{--bg:#F3F2ED;--ink:#13201F;--ink-2:#4A5755;--accent:#493B46;--line:#CFD1C8}
     *{box-sizing:border-box}
     html{min-height:100%}
-    body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Instrument Serif",Georgia,serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 16px;-webkit-font-smoothing:antialiased}
-    main{width:min(560px,100%);text-align:center}
-    .seal{width:min(380px,86%);margin:0 auto 8px}
+    body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.5 "Instrument Serif",Georgia,serif;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;overflow-x:clip}
+    main{flex:1;width:min(760px,100%);margin:0 auto;padding:36px 18px 28px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+    .seal{width:min(520px,94%);margin:0 auto 6px}
     .seal svg{display:block;width:100%;height:auto}
-    .mono{font:12px/1.6 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-    h1{font-weight:400;font-size:clamp(38px,9.5vw,64px);line-height:1.05;margin:22px 0 0;letter-spacing:-.01em}
-    h1 em{font-style:italic}
-    footer{margin-top:44px}
-    .dd{margin:40px auto 0;width:min(440px,100%);background:#1B2B45;color:#F4F1E8;padding:28px 22px 26px;position:relative;text-align:center}
-    .dd::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(214,74,40,.85);pointer-events:none}
-    .dd img{display:block;width:min(170px,52%);height:auto;margin:4px auto 16px}
-    .dd p.say{font-size:clamp(19px,5vw,22px);line-height:1.3;margin:0 auto 20px;max-width:24ch}
+    .mono{font:500 clamp(14px,3.6vw,17px)/1.6 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+    .where{margin:6px 0 0}
+    h1{font-weight:400;font-size:clamp(54px,14.5vw,108px);line-height:.98;margin:18px 0 22px;letter-spacing:-.015em}
+    h1 em{font-style:italic;display:inline-block}
+    p.lede{font-size:clamp(25px,6.6vw,34px);line-height:1.3;margin:0 auto 26px;max-width:24ch}
+    .rule{width:84px;height:1.5px;background:var(--accent);margin:26px auto}
+    .motto{font-style:italic;font-size:clamp(25px,6.4vw,32px);line-height:1.3;margin:0 0 4px}
+    /* marquee */
+    .band{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;border-block:1px solid var(--ink)}
+    .band.low{background:var(--accent)}
+    .band .track{display:inline-flex;align-items:center;gap:22px;padding:14px 0;animation:roll 38s linear infinite;font:500 clamp(14px,3.8vw,17px)/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+    .band.low .track{animation-direction:reverse;animation-duration:44s}
+    .band i{font-style:normal;opacity:.7}
+    @keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @media (prefers-reduced-motion:reduce){.band .track{animation:none}}
+    /* damn denim */
+    .dd{margin:40px auto 0;width:min(520px,100%);background:#1B2B45;color:#F4F1E8;padding:32px 22px 30px;position:relative;text-align:center}
+    .dd::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(214,74,40,.85);pointer-events:none}
+    .dd img{display:block;width:min(220px,60%);height:auto;margin:4px auto 18px}
+    .dd p.say{font-size:clamp(25px,6.6vw,30px);line-height:1.25;margin:0 auto 22px;max-width:22ch}
     .dd p.say em{font-style:italic}
-    .dd a.btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;background:#D64A28;color:#fff;text-decoration:none;font:600 13px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
+    .dd a.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;background:#D64A28;color:#fff;text-decoration:none;font:600 clamp(15px,4vw,17px)/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
     .dd a.btn:hover{background:#B93C1E}
-    .dd a.btn:focus-visible{outline:2px solid #F4F1E8;outline-offset:3px}
+    .dd a.btn:focus-visible,.sig a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+    footer.sig{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;align-items:baseline}
+    footer.sig p{margin:0}
+    .sig .dot{color:var(--accent)}
+    .sig a{color:var(--ink);text-decoration:underline;text-decoration-color:#D64A28;text-underline-offset:4px;text-decoration-thickness:2px}
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   </style>
 </head>
 <body>
+<div class="band" aria-hidden="true"><div class="track"><span>Opening Summer 2027</span><i aria-hidden="true">✳</i><span>Venice Beach, California</span><i aria-hidden="true">✳</i><span>Pre-loved clothes with a story</span><i aria-hidden="true">✳</i><span>One of one, every piece</span><i aria-hidden="true">✳</i><span>Home for Wayward Garments</span><i aria-hidden="true">✳</i><span>Meanwhile, shop our denim at Damn Denim</span><i aria-hidden="true">✳</i><span>Opening Summer 2027</span><i aria-hidden="true">✳</i><span>Venice Beach, California</span><i aria-hidden="true">✳</i><span>Pre-loved clothes with a story</span><i aria-hidden="true">✳</i><span>One of one, every piece</span><i aria-hidden="true">✳</i><span>Home for Wayward Garments</span><i aria-hidden="true">✳</i><span>Meanwhile, shop our denim at Damn Denim</span><i aria-hidden="true">✳</i></div></div>
 <main>
   <div class="seal">
     <svg viewBox="0 0 760 450" role="img" aria-label="Next Keeper, Home for Wayward Garments">
@@ -47,14 +64,23 @@
       <text x="380" y="430" text-anchor="middle" font-family="Jost,sans-serif" font-size="16" letter-spacing="5" fill="#493B46">EST. 2026</text>
     </svg>
   </div>
+  <p class="mono where">Venice Beach, California</p>
   <h1>Opening <em>Summer 2027</em></h1>
+  <p class="lede">A shelter for clothes with a past. We're taking in one-of-a-kind pre-loved pieces, mending what needs mending and writing down their stories. Each one is waiting for its next keeper.</p>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="motto">We don't sell clothes.<br>We sell what they've been through. Probably.</p>
   <aside class="dd" aria-label="Damn Denim">
     <img src="assets/damndenim-logo.png" alt="Damn Denim" width="640" height="416">
     <p class="say">While we get ready, shop our denim at <em>Damn Denim</em></p>
     <a class="btn" href="https://damndenim.us/" target="_blank" rel="noopener">Shop Damn Denim <span aria-hidden="true">&#8599;</span><span class="sr"> (opens in a new tab)</span></a>
   </aside>
-  <footer><p class="mono">Next Keeper by Heron CA</p></footer>
+  <footer class="sig mono">
+    <p>Next Keeper by Heron CA</p>
+    <span class="dot" aria-hidden="true">·</span>
+    <p>Meanwhile, shop our denim at <a href="https://damndenim.us/" target="_blank" rel="noopener">Damn Denim<span class="sr"> (opens in a new tab)</span></a></p>
+  </footer>
 </main>
+<div class="band low" aria-hidden="true"><div class="track"><span>We don't sell clothes</span><i aria-hidden="true">✳</i><span>We sell what they've been through</span><i aria-hidden="true">✳</i><span>Probably</span><i aria-hidden="true">✳</i><span>Mended by hand</span><i aria-hidden="true">✳</i><span>Each one waiting for its next keeper</span><i aria-hidden="true">✳</i><span>Now selling denim at damndenim.us</span><i aria-hidden="true">✳</i><span>We don't sell clothes</span><i aria-hidden="true">✳</i><span>We sell what they've been through</span><i aria-hidden="true">✳</i><span>Probably</span><i aria-hidden="true">✳</i><span>Mended by hand</span><i aria-hidden="true">✳</i><span>Each one waiting for its next keeper</span><i aria-hidden="true">✳</i><span>Now selling denim at damndenim.us</span><i aria-hidden="true">✳</i></div></div>
 <!-- nk-studio-door -->
 <script>
 (function(){var el=document.querySelector('.seal')||document.querySelector('svg');if(!el)return;var n=0,t;
